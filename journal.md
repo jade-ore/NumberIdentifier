@@ -14,3 +14,13 @@ Ngl this is a lot more complicated than I thought.. or maybe I'm just washed at 
 I was kind of stuck initializing the weights for the network since I modified Neuron.weights instead of using a setter function, which caused it to modify the variable for all instances. This doesn't usually happen in other programming langugaes (since they are more explicit having to define static and stuff) but cool learning experience
 
 I then made the foward propagation, and all I did was just have each neuron store the previous neuron and just get its value and take a weighted sum
+
+## Finding cost and backpropogation 2026-12-12
+
+I decided that I will make a NOT gate in this basic neural network to make sure everything works. Finding the cost was easy, but the backpropogation is a bit more challenging. I am mainly basing all of this off of [3Blue1Brown's video over backpropogation](https://www.youtube.com/watch?v=tIeHLnjs5U8&list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi&index=4). What I am doing (and hope is right) is to find the changes needed in all of the weights, biases, and neurons.
+L stands for layer, not an exponent.
+y is the target value for the activation of the end result
+$z^L = a^{L-1}w^L + b^L, a^L = \sigma(z^L), C = (a^L - y)$
+Then, use chain rule to solve for everything
+$\frac{\partial w^L}{\partial C} = \frac{\partial a^L}{\partial C}\frac{\partial z^L}{\partial a^L}\frac{\partial w^L}{\partial z^L}$ for an example for the weight. I really hope this formats correctly on github lol since I haven't ported it there yet :p
+

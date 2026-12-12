@@ -1,10 +1,12 @@
 import math
+import random
 
 class Network:
     layers = []
+    results = []
+
     def __init__(self, *args):
 
-        print("initialize network")
         # generate neurons 
         for i in args:
             layer = []
@@ -12,10 +14,10 @@ class Network:
                 layer.append(Neuron())
             self.layers.append(layer.copy()) 
 
-        current_weight = 0
-        wats = [1.5, 2, 3, 0.2]
         # generate weights
         for index, layer in enumerate(self.layers):
+            if index != len(self.layers) - 1:
+                neuron.num_neurons_next = args[index + 1]
             if index == 0:
                 continue
             prev_neurons = self.layers[index - 1]
@@ -23,11 +25,8 @@ class Network:
                 neuron.set_prev_neurons(prev_neurons)
                 weights = []
                 for i in range(len(prev_neurons)):
-                    weights.append(wats[current_weight])
-                    current_weight +=1 
+                    weights.append(random.random())
                 neuron.set_weights(weights)
-
-        print(self.layers)
 
     def feed_foward(self, input=[]):
         first_layer = False 
@@ -40,7 +39,32 @@ class Network:
             for neuron in layer:
                 neuron.get_value()
 
-        print(self.layers[-1][0].value)
+        for neuron in self.layers[-1]:
+            self.results.append(neuron.value)
+
+        print(self.results)
+        return self.results
+
+    def train(self):
+       examples = generateTrainingExamples(15)
+       for e in examples:
+           result = self.feed_foward(e[0]) 
+           cost = result - e[1]
+           self.backprop(cost)
+
+    def backprop(self, cost):
+        for layer in reversed(self.layers):
+            for neuron in layer:
+                neuron.update_values() 
+
+def generateTrainingExamples(number):
+    examples = []
+    for i in range(number):
+        cool_number = round(random.random())
+        example = [cool_number, int(not cool_number)]
+        examples.append(example)
+
+    return examples
 
 
 class Neuron:
@@ -48,6 +72,7 @@ class Neuron:
     value = 0
     prev_neurons = []
     weights = []
+    num_neurons_next = 0
     def __init__(self, bias=0):
         self.bias = bias
 
@@ -62,6 +87,20 @@ class Neuron:
         self.value = self.sigmoid(self.value)
 
         return self.value
+
+    def update_values(self, cost, value):
+        bias_update = 2 * cost * self.value * (1 - self.value)
+        self.bias -= bias_update # negative gradient
+
+        for i, weight in enumerate(self.weights):
+            weight_update = bias_update * self.prev_neurons[i].value
+            weight -= weight_update
+
+        self_cost = cost
+        if self.num_neurons_next > 0:
+            self_cost = 0
+        for neuron in self.prev_neurons:
+            neuron.update_values(self_cost, self.value)
 
     def sigmoid(self, input):
         return 1 / (1 + math.exp(-1 * input))
@@ -78,7 +117,8 @@ class Neuron:
     def __repr__(self):
         return f"Neuron(b: {self.bias} w: {self.weights})"
 
+
     
-cool = Network(1, 2, 1)
+cool = Network(1, 3, 1)
 
 cool.feed_foward(0.5)
