@@ -10,6 +10,7 @@ class Neuron:
         self.bias = bias
 
     def get_value(self, input=[]):
+        value = 0
         for i, value in enumerate(input):
             self.value += value * self.weights[i]
         self.value = self.sigmoid(self.value)

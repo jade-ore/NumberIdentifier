@@ -9,7 +9,10 @@ class Network:
 
         # generate layers 
         for i in layer_sizes:
-            self.layers.append(Layer(i))
+            layer = Layer(i)
+            self.layers.append(layer)
+
+            
 
         for index, layer in enumerate(self.layers):
 
@@ -28,15 +31,13 @@ class Network:
         if len(weights) > 0:
             for i, layer in enumerate(self.layers):
                 
-                print(f"layer {i}")
-                print(weights[i])
                 layer.set_weights(weights[i])
-                print(i)
             
 
     def feed_foward(self, input=[]):
-
-        return self.layer[0].feed_foward(input)
+        output = self.layers[0].feed_foward(input)
+        print(output)
+        return output
         
 
     def backprop(self, cost):

@@ -20,4 +20,4 @@ cool = Network([1, 2, 1], [
     [[3, 0.2]]
 ])
 
-print(cool.feed_foward(0.5))
+print(cool.feed_foward([0.5]))
