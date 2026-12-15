@@ -7,17 +7,13 @@ def generateTrainingExamples(number):
     examples = []
     for i in range(number):
         cool_number = round(random.random())
-        example = [cool_number, int(not cool_number)]
+        example = [[cool_number], [int(not cool_number)]]
         examples.append(example)
 
     return examples
 
 
     
-cool = Network([1, 2, 1], [
-    [[]],
-    [[1.5], [2]],
-    [[3, 0.2]]
-])
+cool = Network([1, 2, 2, 1])
 
-print(cool.feed_foward([0.5]))
+cool.train(generateTrainingExamples(100))

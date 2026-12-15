@@ -6,6 +6,8 @@ class Layer:
     neurons = []
     size = 0
 
+    neurons_to_cost = []
+
     def __init__(self, num_neurons):
         self.size = num_neurons
         neurons = []
@@ -29,7 +31,6 @@ class Layer:
                 output.append(value)
                 self.neurons[i].value = value
 
-        print(output)
         if self.next_layer:
             return self.next_layer.feed_foward(output)
         else:
@@ -38,7 +39,27 @@ class Layer:
     def set_weights(self, weights):
         for i, neuron in enumerate(self.neurons):
             neuron.set_weights(weights[i])
-            print(neuron)
+
+    def backprop(self, target):
+        if not self.prev_layer:
+            return
+        for i, neuron in enumerate(self.neurons):
+            # find derivateive of self to cost
+            if not self.next_layer:
+                self.neurons_to_cost.append(2 * (neuron.value - target[i]))
+            else:
+                sum_of_derivatives = 0
+                for j in range(len(self.next_layer.neurons)):
+                    sum_of_derivatives += self.next_layer.neurons_to_cost[j] * self.next_layer.neurons[j].value * self.next_layer.neurons[j].prev_weights[i]
+                    self.next_layer.neurons[j].change_prev_weights()
+                sum_of_derivatives /= len(self.next_layer.neurons)
+                self.neurons_to_cost.append(sum_of_derivatives)
+
+            # make each neuron update its own values
+            neuron.update_values(self.neurons_to_cost[i], self.prev_layer.neurons) 
+
+        # next layer
+        self.prev_layer.backprop(target)
 
     def __repr__(self):
         return f"Layer with size {len(self.neurons)}"

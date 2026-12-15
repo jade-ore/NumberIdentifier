@@ -36,12 +36,16 @@ class Network:
 
     def feed_foward(self, input=[]):
         output = self.layers[0].feed_foward(input)
-        print(output)
         return output
-        
 
-    def backprop(self, cost):
-        for layer in reversed(self.layers):
-            for neuron in layer:
-                neuron.update_values() 
+    def train(self, examples):
+        for e in examples:
+            output = self.feed_foward(e[0])
+            cost = 0
+            for i in range(len(output)):
+                cost += (output[i] - e[1][i]) ** 2
+            self.backprop(e[1])
+            print(f"current error: {cost}")
 
+    def backprop(self, target):
+        self.layers[-1].backprop(target)

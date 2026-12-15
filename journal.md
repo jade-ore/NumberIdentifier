@@ -24,6 +24,10 @@ $z^L = a^{L-1}w^L + b^L, a^L = \sigma(z^L), C = (a^L - y)$
 Then, use chain rule to solve for everything
 $\frac{\partial w^L}{\partial C} = \frac{\partial a^L}{\partial C}\frac{\partial z^L}{\partial a^L}\frac{\partial w^L}{\partial z^L}$ for an example for the weight. I really hope this formats correctly on github lol since I haven't ported it there yet :p
 
-## Updating the structure of the network
+## Updating the structure of the network 2026-12-12 and 2026-12-13
 
 While making the backpropogation, I found it was hard to come up with how to find $\frac{\partial a^{L-1}}{\partial C}$ since it needed both previous neurons and number of neurons ahead, and it was just weird with the way that I made it. I decided to instead use Layer classes so that each neuron doesn't have to store each other, causing a bunch of redundancy. I also split each class into its own file so I don't have to keep scrolling around
+
+## Backpropogation
+
+With the new system, and some more calculations and pondering, I realized that each weight and bias needed only 3 values: the previous activation, and $\frac{\partial C}{\partial a^L}$ for any specific neuron. Simplifying it to these three steps made it a LOT easier to wrap my head around things. After realizing that I messed up the calculation for cost, (insane negative error :p) I found that the error is changing randomly to a small number to 1.

@@ -5,7 +5,11 @@ class Neuron:
     bias = 0
     value = 0
     weights = []
+    prev_weights = []
 
+    def change_prev_weights(self):
+        self.prev_weights = self.weights.copy()
+        
     def __init__(self, bias=0):
         self.bias = bias
 
@@ -16,16 +20,12 @@ class Neuron:
         self.value = self.sigmoid(self.value)
         return self.value
 
-    def update_values(self, cost, partial_prev_to_cost, num_ahead_neurons):
-       
-        bias_update = partial_prev_to_cost * cost * self.value * (1 - self.value)
-        self.bias -= bias_update # negative gradient
+    def update_values(self, self_to_cost, prev_neurons):
+        bias_change = self_to_cost * self.value * (1 - self.value)
+        self.bias -= bias_change 
 
-        for i, weight in enumerate(self.weights):
-            weight_update = bias_update * self.prev_neurons[i].value
-            weight -= weight_update
-
-        return
+        for i, neuron in enumerate(prev_neurons):
+            self.weights[i] -= bias_change * neuron.value 
 
     def sigmoid(self, input):
         return 1 / (1 + math.exp(-1 * input))
@@ -36,6 +36,7 @@ class Neuron:
     def generate_weights(self, num):
         for i in range(num):
             self.weights.append(random.random())
+        self.prev_weights = self.weights.copy() 
 
     def set_bias(self, bias):
         self.bias = bias
