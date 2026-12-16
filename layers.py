@@ -1,24 +1,23 @@
 from neurons import Neuron
+import random
 
 class Layer:
-    next_layer = None
-    prev_layer = None
-    neurons = []
-    size = 0
-
-    neurons_to_cost = []
-
+    
     def __init__(self, num_neurons):
         self.size = num_neurons
-        neurons = []
+        self.neurons = []
         for i in range(num_neurons):
-            neurons.append(Neuron())
-        self.neurons = neurons
+            self.neurons.append(Neuron(random.random() * random.choice([1, -1])))
+
+        self.next_layer = None
+        self.prev_layer = None
+        self.neurons_to_cost = []
          
     def generate_weights(self):
         num_weights = self.prev_layer.size
         for neuron in self.neurons:
             neuron.generate_weights(num_weights)
+
 
     def feed_foward(self, input):
         output = []
@@ -27,7 +26,7 @@ class Layer:
                output.append(neuron.get_value(input))
         else:
             for i, val in enumerate(input):
-                value = self.neurons[0].sigmoid(input=val)
+                value = self.neurons[i].sigmoid(input=val)
                 output.append(value)
                 self.neurons[i].value = value
 
@@ -60,6 +59,8 @@ class Layer:
 
         # next layer
         self.prev_layer.backprop(target)
+
+        self.neurons_to_cost = []
 
     def __repr__(self):
         return f"Layer with size {len(self.neurons)}"

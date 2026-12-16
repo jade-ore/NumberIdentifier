@@ -2,21 +2,21 @@ import math
 import random
 
 class Neuron:
-    bias = 0
-    value = 0
-    weights = []
-    prev_weights = []
 
     def change_prev_weights(self):
         self.prev_weights = self.weights.copy()
-        
-    def __init__(self, bias=0):
+    
+    def __init__(self, bias):
         self.bias = bias
+        self.value = 0
+        self.weights = []
+        self.prev_weights = []
 
     def get_value(self, input=[]):
-        value = 0
+        self.value = 0
         for i, value in enumerate(input):
             self.value += value * self.weights[i]
+        self.value += self.bias
         self.value = self.sigmoid(self.value)
         return self.value
 
@@ -35,7 +35,7 @@ class Neuron:
 
     def generate_weights(self, num):
         for i in range(num):
-            self.weights.append(random.random())
+            self.weights.append(random.random() * random.choice([-1, 1]))
         self.prev_weights = self.weights.copy() 
 
     def set_bias(self, bias):

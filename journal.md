@@ -31,3 +31,21 @@ While making the backpropogation, I found it was hard to come up with how to fin
 ## Backpropogation
 
 With the new system, and some more calculations and pondering, I realized that each weight and bias needed only 3 values: the previous activation, and $\frac{\partial C}{\partial a^L}$ for any specific neuron. Simplifying it to these three steps made it a LOT easier to wrap my head around things. After realizing that I messed up the calculation for cost, (insane negative error :p) I found that the error is changing randomly to a small number to 1.
+
+## Backpropogation II
+
+I realized that the network is guessing if it is 0 or 1 which is why the model is bouncing around (which in hindsight is kind of stupid), which made the average over like a bunch of examples 0.5 and it was stuck there. Then, I went around my code and realized I made the same mistake as last time, updating the array for each and every instance of the class, and after fixing that, the average is now stuck at 0.3. I will take another walk around my code to see what the problem is!!!OJ OIJF OFJDSPDFJp
+
+Um wow I forgot to add the bias in foward propogation WHY IS IT STILL STUCK AGHHHHHHHHHHHHHHHHHHHHHHHHHH
+
+But now at least I had the idea to make an input working for the neural network.. it only prints 0.7 or 0.35.,,. I hope that will help me later
+
+Oh shoot I set bias to be 0 initialized maybe that works please pelase please please
+
+IT DOSTILL WORKKKK
+
+After trying to look at the weights and biases of the neural network, I realized it randomly worked!! Maybe observation made it magically work... Just kidding!! I changed the neural network to have less neurons so it would be easier to read. I did some pondering on why it worked, and the answer is that because there are so many neurons, the RELU function would just default it to 1 since the answer is always humongous. 
+
+**KEY LEARNING!!! FOR MEE!!:** The number of hidden neurons matter!
+
+Also something else I noticed was that high epoch numbers resulted in lower cost while lower epoch numbers resulted in higher costs, even though it doesn't affect anything except when it prints the average cost... maybe observation IS magical!
