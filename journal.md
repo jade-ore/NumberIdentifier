@@ -32,7 +32,7 @@ While making the backpropogation, I found it was hard to come up with how to fin
 
 With the new system, and some more calculations and pondering, I realized that each weight and bias needed only 3 values: the previous activation, and $\frac{\partial C}{\partial a^L}$ for any specific neuron. Simplifying it to these three steps made it a LOT easier to wrap my head around things. After realizing that I messed up the calculation for cost, (insane negative error :p) I found that the error is changing randomly to a small number to 1.
 
-## Backpropogation II
+## Backpropogation II 2026-12-15
 
 I realized that the network is guessing if it is 0 or 1 which is why the model is bouncing around (which in hindsight is kind of stupid), which made the average over like a bunch of examples 0.5 and it was stuck there. Then, I went around my code and realized I made the same mistake as last time, updating the array for each and every instance of the class, and after fixing that, the average is now stuck at 0.3. I will take another walk around my code to see what the problem is!!!OJ OIJF OFJDSPDFJp
 
@@ -49,3 +49,16 @@ After trying to look at the weights and biases of the neural network, I realized
 **KEY LEARNING!!! FOR MEE!!:** The number of hidden neurons matter!
 
 Also something else I noticed was that high epoch numbers resulted in lower cost while lower epoch numbers resulted in higher costs, even though it doesn't affect anything except when it prints the average cost... maybe observation IS magical!
+
+## MNIST picture load + visualisation 2026-12-16
+
+Turns out it was just a coincidence that high epoch numbers and low epoch numbers affecting the cost......
+
+When trying to load the MNIST dataset I tried to use the code snippet from Kaggle, but then I realized that it was made for numpy, and then when trying to modify it into normal arrays I realized I didn't understand nothing (cry)
+
+So then I went on w3schools and figured out how to read files, but I still didn't understand the magic number + size on the original code on Kaggle (which was probably important), so with some help with AI I found that it was the header of the files which gave important information that would help me get the photos on to an array
+
+I'm going to start working on the pygame to see if I am right
+
+I just realized the last time I used pygame was like 2 years ago :D
+Time to start a different project to learn pygame and not inflate my hours for Hack Club

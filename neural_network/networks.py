@@ -1,5 +1,5 @@
-from neurons import Neuron
-from layers import Layer
+from neural_network.neurons import Neuron
+from neural_network.layers import Layer
 
 class Network:
     layers = []

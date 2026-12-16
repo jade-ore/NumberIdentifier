@@ -1,4 +1,4 @@
-from neurons import Neuron
+from neural_network.neurons import Neuron
 import random
 
 class Layer:
