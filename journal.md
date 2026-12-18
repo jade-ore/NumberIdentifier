@@ -61,4 +61,14 @@ So then I went on w3schools and figured out how to read files, but I still didn'
 I'm going to start working on the pygame to see if I am right
 
 I just realized the last time I used pygame was like 2 years ago :D
-Time to start a different project to learn pygame and not inflate my hours for Hack Club
+Time to start a different project to learn pygame and not inflate my hours for this project for Hack Club
+
+## Pygame initalization + visualisation II
+
+I finally figured out pygame!! After messing around and figuring out how to structure the class and how I wanted everything to render, and it works in a way that I understand right now (which is a success!!) 
+
+Then, I wanted to import the photo into the game, and it wouldn't work since my variable name was wrong which took like 20 minutes to figure out
+
+After that, I just drew it in and it worked kinda (for some weird reason the top is tilted i think)
+
+A problem right now is that it takes forever for the game itself to load since it has to wait for all 60000 images to load and all of the labels, which is a problem that is not for now :p
