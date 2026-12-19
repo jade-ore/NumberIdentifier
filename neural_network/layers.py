@@ -18,6 +18,21 @@ class Layer:
         for neuron in self.neurons:
             neuron.generate_weights(num_weights)
 
+    def export_weights(self):
+        weights = []
+        for neuron in self.neurons:
+            weights.append(neuron.export_weights())
+        return weights
+
+    def export_bias(self):
+        bias = []
+        for neuron in self.neurons:
+            bias.append(neuron.bias)
+        return bias
+
+    def set_bias(self, biases):
+        for i in range(len(self.neurons)):
+            self.neurons[i].bias = biases[i]
 
     def feed_foward(self, input):
         output = []

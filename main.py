@@ -12,8 +12,8 @@ numbers = MnistDataReader("MNISTDataset/train-labels.idx1-ubyte", "MNISTDataset/
 
 numbers.get_file_data()
 
-
 print(numbers.training_images[0])
+
 
 while running:
 

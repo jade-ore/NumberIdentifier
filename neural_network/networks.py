@@ -1,12 +1,13 @@
 from neural_network.neurons import Neuron
 from neural_network.layers import Layer
+import ast
 
 class Network:
-    layers = []
-    results = []
 
     def __init__(self, layer_sizes, weights=[]):
 
+        self.layers = []
+        self.results = []
         # generate layers 
         for i in layer_sizes:
             layer = Layer(i)
@@ -28,6 +29,39 @@ class Network:
         if len(weights) > 0:
             for i, layer in enumerate(self.layers):
                 layer.set_weights(weights[i])
+
+    def import_weights(self, filepath="weights.w"):
+        with open(filepath, "r") as file:
+            array = ast.literal_eval(file.read())
+            print(array[0])
+            print(self.layers)
+            for i, layer in enumerate(self.layers):
+                layer.set_weights(array[i])
+
+    def import_bias(self, filepath="bias.b"):
+        with open(filepath, "r") as file:
+            array = ast.literal_eval(file.read())
+            for i, layer in enumerate(self.layers):
+                layer.set_bias(array[i])
+
+    def export_weights(self, filepath="weights.w"):
+        total_weights = []
+        for layer in self.layers:
+            total_weights.append(layer.export_weights())
+
+        with open(filepath, "w") as file:
+            file.write(str(total_weights))
+            file.close()
+    
+    def export_bias(self, filepath="bias.b"):
+        total_bias = []
+        for layer in self.layers:
+            total_bias.append(layer.export_bias())
+
+        with open(filepath, "w") as file:
+            file.write(str(total_bias))
+            file.close()
+
 
     def feed_foward(self, input=[]):
         output = self.layers[0].feed_foward(input)

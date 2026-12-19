@@ -72,3 +72,12 @@ Then, I wanted to import the photo into the game, and it wouldn't work since my 
 After that, I just drew it in and it worked kinda (for some weird reason the top is tilted i think)
 
 A problem right now is that it takes forever for the game itself to load since it has to wait for all 60000 images to load and all of the labels, which is a problem that is not for now :p
+
+## Import and exporting weights
+Before training the number identification network, I want to be able to import and export weights. I will try to do this by going back to the XOR neural network and see if exporting and importing will work
+
+Wow export worked very easy
+
+After making the export, I found that the import wasn't working because of 2 reasons:
+1. I had to parse the array using `ast.read_literal` instead of `list()`
+2. THE SAME PROBLEM WHER I DECLARED THE VARIABLES GLOBAL ofdsdfojasifjasiodfjasjfadsfj

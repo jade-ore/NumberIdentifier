@@ -12,6 +12,9 @@ class Neuron:
         self.weights = []
         self.prev_weights = []
 
+    def export_weights(self):
+        return self.weights
+
     def get_value(self, input=[]):
         self.value = 0
         for i, value in enumerate(input):

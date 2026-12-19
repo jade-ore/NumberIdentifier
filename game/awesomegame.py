@@ -1,4 +1,5 @@
 import pygame
+import math
 
 class Game:
 
@@ -24,8 +25,8 @@ class Game:
     def draw_image(self, pixels):
         for i in range(len(pixels)):
             pixel = pixels[i]
-            x = int((i % 28 + 1) * 10)
-            y = int((i / 28 + 1) * 10)
+            x = int(i % 28) * 10
+            y = int((i / 28)) * 10
             col = int(255 * pixel)
             pygame.draw.rect(self.screen, (col, col, col), (x, y, 10, 10))
 
