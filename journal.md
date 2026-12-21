@@ -63,7 +63,7 @@ I'm going to start working on the pygame to see if I am right
 I just realized the last time I used pygame was like 2 years ago :D
 Time to start a different project to learn pygame and not inflate my hours for this project for Hack Club
 
-## Pygame initalization + visualisation II
+## Pygame initalization + visualisation II 2026-12-18
 
 I finally figured out pygame!! After messing around and figuring out how to structure the class and how I wanted everything to render, and it works in a way that I understand right now (which is a success!!) 
 
@@ -73,7 +73,7 @@ After that, I just drew it in and it worked kinda (for some weird reason the top
 
 A problem right now is that it takes forever for the game itself to load since it has to wait for all 60000 images to load and all of the labels, which is a problem that is not for now :p
 
-## Import and exporting weights
+## Import and exporting weights 2026-12-19
 Before training the number identification network, I want to be able to import and export weights. I will try to do this by going back to the XOR neural network and see if exporting and importing will work
 
 Wow export worked very easy
@@ -81,3 +81,51 @@ Wow export worked very easy
 After making the export, I found that the import wasn't working because of 2 reasons:
 1. I had to parse the array using `ast.read_literal` instead of `list()`
 2. THE SAME PROBLEM WHER I DECLARED THE VARIABLES GLOBAL ofdsdfojasifjasiodfjasjfadsfj
+
+## Training my AI 2026-12-20
+
+I plugged in all of the numbers, but a huge problem is that its so so so slow! It takes around 3 seconds to go through 100 examples means all 60000 would take ten minutes and I am too impatient for that
+
+And the cost is stuck at 5 YES LETS GO SO GOOD safjdasfoajdsifojdsfiadsfadsfji
+
+I am going to benchmark some stuff and optimize the longest thing to find thing
+Okay the the foward propagation and backpropagation are taking the longest so I am going to walk through the code and hopefully find optimizations
+Nvm I have no clue how to optimize I am going to try and fix the cost not going down; I assume its the same problem as my old one where the inputs flood the neurons causing them all to stay at 1
+
+I think now I have to do research cause idk where to go
+
+Okay basically what is happening is that I misinterpreted ReLU function as only using the sigmoid, which works for small example in achieveing the "no more linear equation" in the neural network, but it falls apart in big networks because of the squishing to 1, which floods all the neurons. Theres literally a function called ReLU. I am going to use the normal piecewise ReLU where 
+$ 
+\begin{cases}
+x, x > 0 \\
+0, x \le 0
+\end{cases}
+$
+
+I really hope this works I just implemented it (i think)
+
+It is not working and I've been trying to figure out why but tbh I have no clue because for some reason theres only 128 weights when there are supposed to be 784 but print statement I spam is saying thta there are 784 weights so its ggs NOTHING MAKES SSNSsense
+
+## Training my AI II 2026-12-21 
+
+Okay it was just that I accidentally redefined  `neuron` so then nothing worked JIOFDSJIOFDS
+
+Now I am going to wait for my ai to train and hope that it works
+
+Now the cost is stuck at 13.75 :(
+
+I took a look at the weights after like only 400 training examples and the weights are like -3e84 which kills my relu function  
+
+Okay I did some research and I am going to try out [Kaiming initialization](https://www.geeksforgeeks.org/deep-learning/kaiming-initialization-in-deep-learning/) which might make the weights start out way smaller and better, and its optimized for ReLU
+
+Okay its better! The negative weights are still at around -3.2e5 which is a LOT better than -3e84! I think what it is doing is that the cost is like making the change grow way too big, so maybe make the change smaller
+
+The weights are still giant, maybe I can change the calculation of cost...
+
+Okay I did some research and there are actually better alternatives rather than just Mean Squared Error (the method I am using right now where $C(y, \hat{y}) = \sum^n_{i=0} (\hat{y}_i - y_i)$) and using the Sigmoid function $\frac{1}{1 + e^{-x}}$ at the end. Instead, I am going to use [Softmax](https://www.geeksforgeeks.org/deep-learning/the-role-of-softmax-in-neural-networks-detailed-explanation-and-applications/) ($\frac{e^{a^L_i}}{\sum^n_{j=0} e^{a^L_j}}$) which is basically the Sigmoid function but each number scales in relation to each other instead of being scaled at a constant rate from 0-1 (e.g if the outputs were like 10, 4, 5, it would output something like 0.52, 0.21, 0.26 instead of 0.9, 0.9 0.9) 
+
+For the error, I am going to use [Categorial Cross Entropy](https://www.geeksforgeeks.org/deep-learning/categorical-cross-entropy-in-multi-class-classification/) ($C(y, \hat{y}) = -\sum^n_{i=0} y_i \log{\hat y_i}$) which is made for categorial neural networks. Tbh I don't really understand it that well so I'm just gonna pray that it works better
+
+When I was differenciating, it was kind of annoying that it was log base 10, but if I do ln instead of log I think it will have a similar effect while being much faster to calculate for the code
+
+Omg while differenciating softmax it came out to $\hat{y_i} (1 - \hat y_i)$ which cancels out with the derivative of categorial cross entropy really nicely which means ${\frac{\partial C}{\partial \hat y}} \frac{\partial \hat y}{\partial z}$ comes out to ${y_i - \hat y_i}$!! I think ln was the intended method instead of log and then geeksforgeeks wanted to stand out so they put log instead of ln! I am going to try and put it in code later!
