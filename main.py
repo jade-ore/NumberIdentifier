@@ -7,12 +7,7 @@ cool_game = Game()
 running = True
 
 smart_smart_brain = Network([784, 128, 128, 10])
-numbers = MnistDataReader("MNISTDataset/train-labels.idx1-ubyte", "MNISTDataset/train-images.idx3-ubyte" \
-                          , "MNISTDataset/t10k-labels.idx1-ubyte", "MNISTDataset/t10k-images.idx3-ubyte")
 
-numbers.get_file_data()
-
-print(numbers.training_images[0])
 
 
 while running:
@@ -21,8 +16,6 @@ while running:
 
     if cool_game.running == False:
         running = False
-
-    cool_game.draw_image(numbers.training_images[0])
 
     cool_game.render()
 

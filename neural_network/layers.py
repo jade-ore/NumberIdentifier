@@ -1,5 +1,6 @@
 from neural_network.neurons import Neuron
 import random
+import math
 
 class Layer:
     
@@ -7,7 +8,7 @@ class Layer:
         self.size = num_neurons
         self.neurons = []
         for i in range(num_neurons):
-            self.neurons.append(Neuron(random.random() * random.choice([1, -1])))
+            self.neurons.append(Neuron(0))
 
         self.next_layer = None
         self.prev_layer = None
@@ -41,36 +42,49 @@ class Layer:
                output.append(neuron.get_value(input))
         else:
             for i, val in enumerate(input):
-                value = self.neurons[i].sigmoid(input=val)
+                value = self.neurons[i].ReLU(input=val)
                 output.append(value)
                 self.neurons[i].value = value
+                
 
         if self.next_layer:
             return self.next_layer.feed_foward(output)
         else:
-            return output
+            return self.softmax(output)
+
+    def softmax(self, input):
+        sum = 0
+        out = input.copy()
+        for i in input:
+            sum += math.exp(i)
+
+        for i, val in enumerate(input):
+            out[i] = math.exp(val) / sum 
+        return out
 
     def set_weights(self, weights):
         for i, neuron in enumerate(self.neurons):
             neuron.set_weights(weights[i])
 
     def backprop(self, target):
+        
         if not self.prev_layer:
             return
         for i, neuron in enumerate(self.neurons):
             # find derivateive of self to cost
             if not self.next_layer:
-                self.neurons_to_cost.append(2 * (neuron.value - target[i]))
+                self.neurons_to_cost.append(neuron.value - target[i])
+                neuron.update_values(self.neurons_to_cost[i], self.prev_layer.neurons, True) 
             else:
                 sum_of_derivatives = 0
-                for j in range(len(self.next_layer.neurons)):
-                    sum_of_derivatives += self.next_layer.neurons_to_cost[j] * self.next_layer.neurons[j].value * self.next_layer.neurons[j].prev_weights[i]
-                    self.next_layer.neurons[j].change_prev_weights()
+                for j, next_neuron in enumerate(self.next_layer.neurons):
+                    # not self.nextlayer.nextlayer ensures it will always be on if it is the second to last layer because softmax is used instead of relu
+                    sum_of_derivatives += self.next_layer.neurons_to_cost[j] * int((neuron.value > 0) or (not self.next_layer.next_layer)) * next_neuron.prev_weights[i]
+                    next_neuron.change_prev_weights()
                 sum_of_derivatives /= len(self.next_layer.neurons)
                 self.neurons_to_cost.append(sum_of_derivatives)
+                neuron.update_values(self.neurons_to_cost[i], self.prev_layer.neurons, False)
 
-            # make each neuron update its own values
-            neuron.update_values(self.neurons_to_cost[i], self.prev_layer.neurons) 
 
         # next layer
         self.prev_layer.backprop(target)

@@ -129,3 +129,25 @@ For the error, I am going to use [Categorial Cross Entropy](https://www.geeksfor
 When I was differenciating, it was kind of annoying that it was log base 10, but if I do ln instead of log I think it will have a similar effect while being much faster to calculate for the code
 
 Omg while differenciating softmax it came out to $\hat{y_i} (1 - \hat y_i)$ which cancels out with the derivative of categorial cross entropy really nicely which means ${\frac{\partial C}{\partial \hat y}} \frac{\partial \hat y}{\partial z}$ comes out to ${y_i - \hat y_i}$!! I think ln was the intended method instead of log and then geeksforgeeks wanted to stand out so they put log instead of ln! I am going to try and put it in code later!
+
+## Training my AI III 2026-12-22
+
+Okay I edited the code a whole bunch and I really hope it works!!!!
+
+So the cost was going up.. BUT IT WAS ACTUALLY following a trend this time which means good things 
+
+okay um now all of the weights exponentially grow what 
+This is really weird this is what my outputs before softmax are looking like:
+[0, 0, 0, 38.695417150506614, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+And then it gets bigger and bigger until it explodes, maybe I messed up the weights initalization
+
+Okay I changed it and now cost went from 13 on the first run to 2 on the second run and 0.2 on the third run.. It might just be a coincidence icl
+
+Okay it is not a coincidence it is actually working!! Its accuracy is still like 0.15-0.2 but I guess it works for now so I can make the drawing software
